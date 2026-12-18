@@ -1,0 +1,11 @@
+bin/
+obj/
+node_modules/
+.next/
+.superpowers/
+.DS_Store
+playwright-report/
+test-results/
+wiki/.obsidian/workspace*.json
+wiki/.obsidian/cache
+graphify-out/
