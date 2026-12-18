@@ -33,11 +33,35 @@ public class CostTests
     }
 
     [Fact]
-    public void FoodCostPercent_handles_sub_recipe_cycle()
+    public void FoodCostPercent_with_sub_recipe_cycle_throws_instead_of_understating_cost()
     {
         var a = new Recipe("a", "A", [new("butter", 1m, null), new("", 1m, "a")]);
         var all = new Dictionary<string, Recipe> { ["a"] = a };
 
-        Assert.Equal(90m, CostService.FoodCostPercent(a, 10m, all, Ingredients));
+        var error = Assert.Throws<KitchenDataException>(() => CostService.FoodCostPercent(a, 10m, all, Ingredients));
+
+        Assert.Contains("cycle", error.Message);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-5)]
+    public void FoodCostPercent_with_non_positive_price_throws(int price)
+    {
+        var dish = new Recipe("dish", "Dish", [new("butter", 0.1m, null)]);
+
+        Assert.Throws<KitchenDataException>(() =>
+            CostService.FoodCostPercent(dish, price, new Dictionary<string, Recipe>(), Ingredients));
+    }
+
+    [Fact]
+    public void FoodCostPercent_with_unknown_ingredient_throws_naming_the_id()
+    {
+        var dish = new Recipe("dish", "Dish", [new("ghost", 1m, null)]);
+
+        var error = Assert.Throws<KitchenDataException>(() =>
+            CostService.FoodCostPercent(dish, 10m, new Dictionary<string, Recipe>(), Ingredients));
+
+        Assert.Contains("ghost", error.Message);
     }
 }

@@ -44,4 +44,26 @@ public class AllergenTests
 
         Assert.Empty(AllergenService.ForRecipe(plain, new Dictionary<string, Recipe>(), Ingredients));
     }
+
+    [Fact]
+    public void ForRecipe_with_unknown_ingredient_throws_naming_the_id()
+    {
+        var dish = new Recipe("dish", "Dish", [new("ghost", 1m, null)]);
+
+        var error = Assert.Throws<KitchenDataException>(() =>
+            AllergenService.ForRecipe(dish, new Dictionary<string, Recipe>(), Ingredients));
+
+        Assert.Contains("ghost", error.Message);
+    }
+
+    [Fact]
+    public void ForRecipe_with_unknown_sub_recipe_throws_naming_the_id()
+    {
+        var dish = new Recipe("dish", "Dish", [new("", 1m, "ghost-sauce")]);
+
+        var error = Assert.Throws<KitchenDataException>(() =>
+            AllergenService.ForRecipe(dish, new Dictionary<string, Recipe>(), Ingredients));
+
+        Assert.Contains("ghost-sauce", error.Message);
+    }
 }

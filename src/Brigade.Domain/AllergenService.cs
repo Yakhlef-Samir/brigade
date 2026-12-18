@@ -22,8 +22,8 @@ public static class AllergenService
         if (!visited.Add(recipe.Id)) return;
         foreach (var line in recipe.Lines)
         {
-            if (line.SubRecipeId is { } subId) Walk(all[subId], all, ingredients, visited, found);
-            else found.UnionWith(ingredients[line.IngredientId].Allergens);
+            if (line.SubRecipeId is { } subId) Walk(KitchenData.Require(all, subId, "sub-recipe", recipe.Id), all, ingredients, visited, found);
+            else found.UnionWith(KitchenData.Require(ingredients, line.IngredientId, "ingredient", recipe.Id).Allergens);
         }
     }
 }

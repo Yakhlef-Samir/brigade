@@ -54,4 +54,15 @@ public class ListMenuHandlerTests
 
         Assert.Empty(menu);
     }
+
+    [Fact]
+    public async Task ListMenu_with_entry_for_unknown_recipe_throws_naming_the_id()
+    {
+        var repo = new FakeKitchenRepository { Menu = { new("ghost-dish", 10m) } };
+
+        var error = await Assert.ThrowsAsync<KitchenDataException>(() =>
+            HandlerFor(repo).HandleAsync(new ListMenuQuery(), CancellationToken.None));
+
+        Assert.Contains("ghost-dish", error.Message);
+    }
 }

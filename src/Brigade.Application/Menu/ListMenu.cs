@@ -16,7 +16,7 @@ public class ListMenuHandler(IKitchenRepository repository) : IQueryHandler<List
 
         return [.. menu.Select(entry =>
         {
-            var recipe = recipes[entry.RecipeId];
+            var recipe = KitchenData.Require(recipes, entry.RecipeId, "recipe", "menu");
             return new MenuItemDto(
                 recipe.Id,
                 recipe.Name,

@@ -32,7 +32,12 @@ public static class MongoSetup
     public static IServiceCollection AddMongoKitchen(this IServiceCollection services, string connectionString)
     {
         RegisterConventions();
-        services.AddSingleton<IMongoClient>(_ => new MongoClient(connectionString));
+        services.AddSingleton<IMongoClient>(_ =>
+        {
+            var settings = MongoClientSettings.FromConnectionString(connectionString);
+            settings.ServerSelectionTimeout = TimeSpan.FromSeconds(5); // fail fast when MongoDB is down
+            return new MongoClient(settings);
+        });
         services.AddSingleton(sp => sp.GetRequiredService<IMongoClient>().GetDatabase(DatabaseName));
         services.AddSingleton<IKitchenRepository, MongoKitchenRepository>();
         return services;
