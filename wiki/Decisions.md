@@ -52,3 +52,8 @@ Samir supplied a design prompt for a recipe site called Mijoté. Only its design
 - Tokens live in `web/app/globals.css`; the shared bar is `web/components/SiteNav.tsx`.
 - The high food cost colour is berry `#8E1F3F` (palette colour) instead of orange.
 - The nav only links to screens that exist; add Chef AI, Quality and Stock links as their tasks land.
+
+## 2026-12-18 — Menu screen follows the Mijoté layout (requested by Samir)
+
+Samir supplied a rendered Mijoté export as the target look. The Menu page now has: hero with one pill button, a black card featuring the dish with the most allergens, a search box and filter chips (All, No allergen, Food cost under 20 %, Food cost over 35 %), colour tiles with a decorative plate per dish (colours picked from a fixed palette by dish id, `web/lib/plate.ts`), a black band and a footer. Filtering is client-side in `MenuExplorer.tsx`; the page itself stays a server component.
+Not taken: the Mijoté recipe page, subscription form and servings counter (no matching Brigade feature), French copy. Two dishes can share a tile colour (palette of 8, hash by id); cosmetic.

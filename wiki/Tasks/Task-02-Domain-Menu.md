@@ -4,7 +4,7 @@ Back to [[00-Overview]]. Decisions: [[Decisions]]. Previous: [[Task-01-Foundatio
 
 ## Demoable
 
-- `http://localhost:3100/menu`: this week's menu with food cost and allergen badges. The blanquette shows Milk and Gluten because its sauce sub-recipe contains them.
+- `http://localhost:3100/menu`: hero, featured dish, search and filters, dish tiles with food cost and allergen badges. The blanquette shows Milk and Gluten because its sauce sub-recipe contains them.
 - `GET http://localhost:5100/api/menu` returns the same data as JSON.
 - In Compass (`mongodb://localhost:27017/?directConnection=true`), database `brigade`: collections `ingredients`, `recipes`, `suppliers`, `menu`, `stock`.
 
