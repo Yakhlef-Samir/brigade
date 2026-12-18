@@ -13,3 +13,7 @@ Back to [[00-Overview]]. Decisions: [[Decisions]]. Previous: [[Task-02-Domain-Me
 - Application: four queries and handlers in `Kitchen/KitchenQueries.cs`.
 - Mcp: `KitchenTools` (the tools) and `Program.cs` (stdio host, MongoDB, handlers).
 - The agent of Task 6 will call these same tools.
+
+## Review
+
+No critical finding. Fixed: the unknown-id error lists the valid recipe ids (an agent cannot discover them otherwise), README now says to build first and how to change the MongoDB connection string. Deferred: a `list_recipes` tool, richer tool descriptions, friendlier errors when MongoDB is down.

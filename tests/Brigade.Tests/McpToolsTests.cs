@@ -50,6 +50,19 @@ public class McpToolsTests
     }
 
     [Fact]
+    public async Task unknown_recipe_error_lists_the_valid_ids_so_an_agent_can_recover()
+    {
+        var tools = ToolsFor(Kitchen());
+
+        foreach (var result in new[] { await tools.GetRecipe("ghost"), await tools.GetAllergens("ghost"), await tools.GetFoodCost("ghost", 10m) })
+        {
+            Assert.True(result.IsError);
+            Assert.Contains("blanquette", Text(result));
+            Assert.Contains("sauce", Text(result));
+        }
+    }
+
+    [Fact]
     public async Task get_recipe_returns_the_recipe()
     {
         var result = await ToolsFor(Kitchen()).GetRecipe("blanquette");

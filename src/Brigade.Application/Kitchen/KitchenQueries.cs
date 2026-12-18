@@ -11,7 +11,7 @@ public record GetFoodCostQuery(string RecipeId, decimal SellingPrice);
 public class GetRecipeHandler(IKitchenRepository repository) : IQueryHandler<GetRecipeQuery, Recipe>
 {
     public async Task<Recipe> HandleAsync(GetRecipeQuery query, CancellationToken ct) =>
-        await repository.GetRecipeAsync(query.Id, ct) ?? throw new KitchenDataException($"Unknown recipe '{query.Id}'.");
+        await repository.GetRecipeAsync(query.Id, ct) ?? throw await Catalog.UnknownRecipeAsync(repository, query.Id, ct);
 }
 
 public class ListStockHandler(IKitchenRepository repository) : IQueryHandler<ListStockQuery, IReadOnlyList<StockItem>>
@@ -38,14 +38,21 @@ public class GetFoodCostHandler(IKitchenRepository repository) : IQueryHandler<G
     }
 }
 
-file static class Catalog
+internal static class Catalog
 {
     public static async Task<(Recipe Recipe, Dictionary<string, Recipe> Recipes, Dictionary<string, Ingredient> Ingredients)> LoadAsync(
         IKitchenRepository repository, string recipeId, CancellationToken ct)
     {
         var recipes = (await repository.ListRecipesAsync(ct)).ToDictionary(r => r.Id);
         var ingredients = (await repository.ListIngredientsAsync(ct)).ToDictionary(i => i.Id);
-        var recipe = recipes.GetValueOrDefault(recipeId) ?? throw new KitchenDataException($"Unknown recipe '{recipeId}'.");
+        var recipe = recipes.GetValueOrDefault(recipeId) ?? throw UnknownRecipe(recipes.Keys, recipeId);
         return (recipe, recipes, ingredients);
     }
+
+    /// <summary>The message lists the valid ids: an agent has no other way to discover them.</summary>
+    public static async Task<KitchenDataException> UnknownRecipeAsync(IKitchenRepository repository, string id, CancellationToken ct) =>
+        UnknownRecipe((await repository.ListRecipesAsync(ct)).Select(r => r.Id), id);
+
+    private static KitchenDataException UnknownRecipe(IEnumerable<string> knownIds, string id) =>
+        new($"Unknown recipe '{id}'. Known recipes: {string.Join(", ", knownIds.Order())}.");
 }

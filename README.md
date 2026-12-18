@@ -22,13 +22,21 @@ cd web && npm install && npm run dev                   # web on http://localhost
 
 `src/Brigade.Mcp` exposes the kitchen data to any MCP client over stdio. Tools: `get_recipe(id)`, `list_stock()`, `get_allergens(recipeId)`, `get_food_cost(recipeId, price)`. A bad id comes back as a tool error (`isError: true`), never as a crash. It needs MongoDB running and seeded.
 
+Build it once first, so a client never waits for (or reads the output of) a build on startup:
+
+```bash
+dotnet build src/Brigade.Mcp
+```
+
 Try it with the MCP inspector (opens a web UI):
 
 ```bash
-npx @modelcontextprotocol/inspector dotnet run --project src/Brigade.Mcp
+npx @modelcontextprotocol/inspector dotnet run --no-build --project src/Brigade.Mcp
 ```
 
-To plug it into Claude Code: `claude mcp add brigade -- dotnet run --project /absolute/path/to/src/Brigade.Mcp`.
+To plug it into Claude Code: `claude mcp add brigade -- dotnet run --no-build --project /absolute/path/to/src/Brigade.Mcp`.
+
+The server uses `mongodb://localhost:27017/?directConnection=true`. A client starts it from any folder, so to use another database set the environment variable `ConnectionStrings__Mongo` in the client's server configuration.
 
 Tests: `dotnet test` (unit), `cd web && npm test` (Playwright; starts the API and the web app, needs MongoDB seeded).
 `dotnet run --project tools/SeedGenerator` regenerates the seed JSON from `SeedCatalog`.
