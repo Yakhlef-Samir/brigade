@@ -33,6 +33,7 @@ public class GetFoodCostHandler(IKitchenRepository repository) : IQueryHandler<G
 {
     public async Task<decimal> HandleAsync(GetFoodCostQuery query, CancellationToken ct)
     {
+        if (query.SellingPrice <= 0m) throw new KitchenDataException("The price must be a positive number.");
         var (recipe, recipes, ingredients) = await Catalog.LoadAsync(repository, query.RecipeId, ct);
         return CostService.FoodCostPercent(recipe, query.SellingPrice, recipes, ingredients);
     }

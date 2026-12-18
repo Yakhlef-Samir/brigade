@@ -14,7 +14,7 @@ public class McpToolsTests
     private static readonly Recipe Sauce = new("sauce", "Sauce", [new("butter", 0.1m, null), new("flour", 0.1m, null)]);
     private static readonly Recipe Blanquette = new("blanquette", "Blanquette", [new("veal", 0.2m, null), new("", 1m, "sauce")]);
 
-    private static KitchenTools ToolsFor(FakeKitchenRepository repo) => new(
+    private static KitchenTools ToolsFor(Brigade.Application.IKitchenRepository repo) => new(
         new GetRecipeHandler(repo), new ListStockHandler(repo), new GetAllergensHandler(repo), new GetFoodCostHandler(repo));
 
     private static FakeKitchenRepository Kitchen()
@@ -105,5 +105,30 @@ public class McpToolsTests
         var result = await ToolsFor(Kitchen()).GetFoodCost("blanquette", 0m);
 
         Assert.True(result.IsError);
+        Assert.Equal("The price must be a positive number.", Text(result));
+    }
+
+    [Fact]
+    public async Task every_tool_reports_an_unreachable_database_as_a_tool_error()
+    {
+        var tools = ToolsFor(new UnreachableRepository());
+
+        var results = new[] { await tools.GetRecipe("x"), await tools.ListStock(), await tools.GetAllergens("x"), await tools.GetFoodCost("x", 10m) };
+
+        Assert.All(results, r =>
+        {
+            Assert.True(r.IsError);
+            Assert.Contains("MongoDB", Text(r));
+        });
+    }
+
+    private sealed class UnreachableRepository : Brigade.Application.IKitchenRepository
+    {
+        private static Task<T> Down<T>() => Task.FromException<T>(new TimeoutException("server selection timed out"));
+        public Task<Recipe?> GetRecipeAsync(string id, CancellationToken ct = default) => Down<Recipe?>();
+        public Task<IReadOnlyList<MenuEntry>> ListMenuAsync(CancellationToken ct = default) => Down<IReadOnlyList<MenuEntry>>();
+        public Task<IReadOnlyList<StockItem>> ListStockAsync(CancellationToken ct = default) => Down<IReadOnlyList<StockItem>>();
+        public Task<IReadOnlyList<Recipe>> ListRecipesAsync(CancellationToken ct = default) => Down<IReadOnlyList<Recipe>>();
+        public Task<IReadOnlyList<Ingredient>> ListIngredientsAsync(CancellationToken ct = default) => Down<IReadOnlyList<Ingredient>>();
     }
 }
