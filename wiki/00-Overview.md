@@ -11,7 +11,7 @@ Brigade is a fictional AI assistant for a professional restaurant kitchen: RAG o
 - [[Task-01-Foundations]] — done
 - [[Task-02-Domain-Menu]] — Domain, seed data, Menu screen
 - [[Task-03-MCP-Server]] — MCP server
-- Task 4 — RAG and Chef AI screen
+- [[Task-04-RAG-Chef-AI]] — RAG and Chef AI screen
 - Task 5 — Evaluations and Quality screen
 - Task 6 — Agent with human approval
 - Task 7 — Delivery-note extraction and Stock screen

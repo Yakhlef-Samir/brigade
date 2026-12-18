@@ -14,9 +14,15 @@ Design: [docs/superpowers/specs/2026-12-18-brigade-design.md](docs/superpowers/s
 ```bash
 docker compose up -d                                   # MongoDB Atlas local on localhost:27017
 dotnet run --project tools/SeedGenerator -- import     # load the fictional dataset (data/seed/seed-v2.json)
+ollama pull nomic-embed-text && ollama pull llama3.2:3b   # local models for Chef AI (about 2.3 GB)
+dotnet run --project tools/SeedGenerator -- index-knowledge # embed data/knowledge/*.md into MongoDB
 dotnet run --project src/Brigade.Api --launch-profile http   # API on http://localhost:5100
 cd web && npm install && npm run dev                   # web on http://localhost:3100
 ```
+
+## Chef AI (RAG)
+
+`/chef` answers hygiene and allergen questions from the fictional rulebook in `data/knowledge/*.md`: hybrid search (MongoDB vector search plus Atlas Search, merged by reciprocal rank fusion), a local model through Ollama, sources shown and clickable. A question the rulebook cannot answer is refused. Needs Ollama running with the two models above, and the knowledge indexed once. Models and endpoint are configurable (`Ollama:Endpoint`, `Ollama:ChatModel`, `Ollama:EmbeddingModel`); the code only depends on `IChatClient`.
 
 ## MCP server
 

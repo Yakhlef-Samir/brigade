@@ -69,3 +69,14 @@ Recipe names in the seed (dishes and sub-recipes) are French, like the supplier 
 - Official SDK `ModelContextProtocol` 2.5.0, stdio transport, logs on stderr (stdout is the protocol).
 - Tools return JSON text (enums as strings).
 - Checked by hand over stdio (initialize, tools/list, four tool calls against the seeded database). The MCP inspector command is documented in the README but was not run here.
+
+## 2026-12-18 — Task 4 rulings (RAG and Chef AI)
+
+- Provider (Samir's choice): Ollama on the machine, `llama3.2:3b` for chat and `nomic-embed-text` for embeddings. No API key, no cost. Everything goes through `IChatClient` and `IEmbeddingGenerator`; only `AiSetup` knows Ollama.
+- The plan's `RagService.AskAsync` is `AskQuestionHandler` in Application (`IQueryHandler<AskQuestionQuery, RagAnswer>`). It uses `KnowledgeBase` (embedding plus reciprocal rank fusion) over `IKnowledgeStore`; `MongoKnowledgeStore` (two raw queries) and `KnowledgeIndexer` live in Infrastructure. Task 5 consumes the handler.
+- Reranking: the spec lists it, but the only reranking is the rank fusion. A separate LLM or cross-encoder rerank is not built; with a 3B local model it would be slow and unreliable. The Task 5 evaluations decide whether it is needed.
+- Refusal rule: the best vector score must reach 0.75 (Atlas cosine scores run from 0.5 for unrelated text to 1), or the question is refused without calling the model. The model can also refuse with `NOT_IN_SOURCES`. 0.75 was checked by hand on four questions (two on-topic answered, capital of France and tiramisu refused); tune it with the Task 5 golden set.
+- Citations: the numbers `[n]` the model writes select the sources; one entry per file; the excerpt is plain text of about 200 characters. If the answer has no marker, the best source is cited.
+- Knowledge files are served by `GET /api/knowledge/{file}` so the sources are clickable. Only a `.md` file directly in the folder is served (path traversal is tested).
+- Browser tests mock `/api/chat`: the model is not under test there, the .NET tests cover answers with fake models.
+- Search indexes are created with retries and a wait for `queryable` (the Atlas local search engine starts late, see the Task 1 decision).

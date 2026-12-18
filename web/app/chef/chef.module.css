@@ -1,0 +1,20 @@
+.page { background: var(--surface); padding: 72px 0 96px; min-height: calc(100vh - 70px); }
+.lead { color: var(--muted); font-size: 22px; line-height: 1.4; max-width: 680px; margin: 24px 0 0; }
+.form { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; max-width: 820px; }
+.input { flex: 1 1 320px; min-width: 0; min-height: 52px; border: 0; border-radius: 14px; background: var(--bg); color: var(--ink); padding: 0 24px; font: inherit; }
+.ask { min-height: 52px; padding: 0 30px; font-size: 17px; font-weight: 600; }
+.ask:disabled { opacity: 0.6; cursor: default; }
+.chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 820px; }
+.chip { min-height: 44px; border: 0; border-radius: 999px; background: var(--chip); color: var(--ink); padding: 9px 20px; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
+.chip:disabled { opacity: 0.6; cursor: default; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.result { margin-top: 40px; max-width: 820px; }
+.answer, .refused { border-radius: 28px; padding: 28px 32px; }
+.answer { background: var(--bg); }
+.refused { background: var(--bg); color: var(--muted); }
+.text { margin: 0; font-size: 19px; line-height: 1.55; }
+.sourcesTitle { font-size: 15px; font-weight: 600; letter-spacing: 0; margin: 24px 0 8px; color: var(--muted); }
+.sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sources a { color: var(--accent); font-weight: 600; margin-right: 12px; }
+.excerpt { color: var(--muted); font-size: 15px; }
+.error { margin: 0; color: var(--berry); font-weight: 600; }
