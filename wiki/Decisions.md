@@ -45,3 +45,10 @@ Mapping for the later tasks in the plan:
 - Seed data: `SeedCatalog` (code) is the source; `data/seed/seed-v1.json` is its committed output. Bump `SeedCatalog.Version` when the data changes.
 - Food cost sanity test accepts 10 to 45 percent: cheap dishes such as soup legitimately run low.
 - `/` redirects to `/menu` and the create-next-app template assets were removed.
+
+## 2026-12-18 — Design: Apple-style tokens from the Mijoté prompt, applied to Brigade (requested by Samir)
+
+Samir supplied a design prompt for a recipe site called Mijoté. Only its design language is used for Brigade: colour, type and radius tokens, translucent sticky bar, pill buttons, 28 px cards, yellow focus ring. The UI stays in English (English-only repo rule). Not taken: the Mijoté page itself, French copy, Tailwind (plain CSS variables and CSS modules are enough), the plate illustrations.
+- Tokens live in `web/app/globals.css`; the shared bar is `web/components/SiteNav.tsx`.
+- The high food cost colour is berry `#8E1F3F` (palette colour) instead of orange.
+- The nav only links to screens that exist; add Chef AI, Quality and Stock links as their tasks land.

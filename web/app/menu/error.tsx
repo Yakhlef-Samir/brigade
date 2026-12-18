@@ -2,8 +2,8 @@
 
 export default function MenuError() {
   return (
-    <main style={{ maxWidth: 960, margin: "0 auto", padding: "48px 24px" }}>
-      <h1>The menu is unavailable</h1>
+    <main className="container" style={{ paddingBlock: 72 }}>
+      <h2>The menu is unavailable</h2>
       <p>Check that MongoDB is running and seeded, and that the API is running on port 5100.</p>
     </main>
   );
