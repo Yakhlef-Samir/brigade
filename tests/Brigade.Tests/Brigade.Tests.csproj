@@ -22,6 +22,7 @@
     <ProjectReference Include="..\..\src\Brigade.Domain\Brigade.Domain.csproj" />
     <ProjectReference Include="..\..\src\Brigade.Application\Brigade.Application.csproj" />
     <ProjectReference Include="..\..\src\Brigade.Infrastructure\Brigade.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Brigade.Mcp\Brigade.Mcp.csproj" />
   </ItemGroup>
 
 </Project>

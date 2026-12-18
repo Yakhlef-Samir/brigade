@@ -61,3 +61,11 @@ Not taken: the Mijoté recipe page, subscription form and servings counter (no m
 ## 2026-12-18 — Recipe names in French (requested by Samir)
 
 Recipe names in the seed (dishes and sub-recipes) are French, like the supplier names: it is a French kitchen. Ingredient names and everything written in prose stay English. This is data, not documentation, so the English-only rule still holds. Seed data is now version 2 (`data/seed/seed-v2.json`).
+
+## 2026-12-18 — Task 3 rulings (MCP server)
+
+- Tools call Application query handlers (`Brigade.Application.Kitchen`), not the repository: `GetRecipe`, `ListStock`, `GetAllergens`, `GetFoodCost`. The MCP project never touches MongoDB code directly.
+- Handlers throw `KitchenDataException` for an unknown id; `KitchenTools` turns it into a tool result with `isError: true` and the message. Other exceptions are real bugs and still propagate.
+- Official SDK `ModelContextProtocol` 2.5.0, stdio transport, logs on stderr (stdout is the protocol).
+- Tools return JSON text (enums as strings).
+- Checked by hand over stdio (initialize, tools/list, four tool calls against the seeded database). The MCP inspector command is documented in the README but was not run here.

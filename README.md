@@ -18,6 +18,18 @@ dotnet run --project src/Brigade.Api --launch-profile http   # API on http://loc
 cd web && npm install && npm run dev                   # web on http://localhost:3100
 ```
 
+## MCP server
+
+`src/Brigade.Mcp` exposes the kitchen data to any MCP client over stdio. Tools: `get_recipe(id)`, `list_stock()`, `get_allergens(recipeId)`, `get_food_cost(recipeId, price)`. A bad id comes back as a tool error (`isError: true`), never as a crash. It needs MongoDB running and seeded.
+
+Try it with the MCP inspector (opens a web UI):
+
+```bash
+npx @modelcontextprotocol/inspector dotnet run --project src/Brigade.Mcp
+```
+
+To plug it into Claude Code: `claude mcp add brigade -- dotnet run --project /absolute/path/to/src/Brigade.Mcp`.
+
 Tests: `dotnet test` (unit), `cd web && npm test` (Playwright; starts the API and the web app, needs MongoDB seeded).
 `dotnet run --project tools/SeedGenerator` regenerates the seed JSON from `SeedCatalog`.
 
