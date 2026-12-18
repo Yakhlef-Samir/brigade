@@ -1,6 +1,6 @@
 services:
   mongodb:
-    image: mongodb/mongodb-atlas-local:latest
+    image: mongodb/mongodb-atlas-local@sha256:23db2d006b786e51d1d290f99ab68421ad3c2fe99e16423d08414f9da2008ece # mongod 9.0.9
     container_name: brigade-mongo
     ports:
       - "27017:27017"

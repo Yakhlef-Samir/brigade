@@ -6,7 +6,8 @@ Design: [docs/superpowers/specs/2026-12-18-brigade-design.md](docs/superpowers/s
 
 ## Requirements
 
-- .NET 10 SDK, Node 22, Docker (with a running daemon).
+- .NET 10 SDK (`global.json` pins it: a machine with only a newer major SDK fails), Node 22, Docker (with a running daemon).
+- Optional: [Graphify](https://github.com/safishamsi/graphify) for the repo knowledge graph; run `/graphify .` to build it (`graphify-out/` is not committed).
 
 ## Run
 
