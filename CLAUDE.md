@@ -72,11 +72,12 @@ Fictional AI assistant for a professional restaurant kitchen. Spec: `docs/superp
 
 ## Repo layout
 
-- `src/Brigade.Domain` — entities, allergen and cost services (no I/O).
-- `src/Brigade.Data` — MongoDB repositories.
-- `src/Brigade.Ai` — RAG, agent, extraction, telemetry; LLM only through `IChatClient`.
-- `src/Brigade.Api` — ASP.NET Core minimal API.
-- `src/Brigade.Mcp` — separate MCP server (stdio).
+- `src/Brigade.Domain` — core: entities, allergen and cost services. No dependency.
+- `src/Brigade.Application` — CQRS: commands, queries and their handlers, plus the interfaces they need (`IKitchenRepository`, ...). Depends on Domain only.
+- `src/Brigade.Infrastructure` — implementations: MongoDB, RAG, agent, extraction, telemetry; LLM only through `IChatClient`. Depends on Application.
+- `src/Brigade.Api` — ASP.NET Core minimal API and composition root. Sends commands and queries to Application.
+- `src/Brigade.Mcp` — separate MCP server (stdio), same rule as the API.
+- Dependencies point inward only (Api/Mcp → Infrastructure → Application → Domain); `ArchitectureTests` enforces it.
 - `tests/` — xUnit tests and evals. `web/` — Next.js (App Router, TypeScript) + Playwright.
 - `wiki/` — Obsidian vault (overview, decisions, glossary, one note per task).
 
@@ -107,3 +108,4 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- `graphify-out/` is not committed: on a fresh clone, run `/graphify .` first, or skip these steps if the graph is missing.

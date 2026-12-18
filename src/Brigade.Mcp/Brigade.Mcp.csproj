@@ -1,7 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\Brigade.Data\Brigade.Data.csproj" />
+    <ProjectReference Include="..\Brigade.Application\Brigade.Application.csproj" />
+    <ProjectReference Include="..\Brigade.Infrastructure\Brigade.Infrastructure.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

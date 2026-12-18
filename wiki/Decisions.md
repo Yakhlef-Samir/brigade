@@ -22,3 +22,16 @@ It is generated, changes at every rebuild and would add noisy diffs. It is git-i
 - .NET 10 SDK pinned by `global.json` (`rollForward: latestFeature`). The dev machine only had .NET 11, so the 10.0 SDK was installed into `~/.dotnet`; put it first in `PATH`.
 - Node 22 LTS for `web/`.
 - Docker needs a running daemon (colima on the dev machine).
+
+## 2026-12-18 — Onion architecture with CQRS (requested by Samir)
+
+The plan listed `Domain, Data, Ai, Api, Mcp`. Replaced by `Domain, Application, Infrastructure, Api, Mcp`. Dependencies point inward only, enforced by `ArchitectureTests`. Commands and queries live in Application with hand-written handlers and a small dispatcher (no MediatR: it is now a paid library).
+
+Mapping for the later tasks in the plan:
+- `Brigade.Data/MongoKitchenRepository.cs` → `Brigade.Infrastructure/` (the `IKitchenRepository` interface lives in Application).
+- `Brigade.Ai/Rag`, `Agent`, `Extraction`, `Telemetry` → `Brigade.Infrastructure/` (same sub-folders); the use cases (`AskQuestion`, `ProposeOrder`, ...) are queries/commands in Application.
+- Endpoints in `Brigade.Api` and tools in `Brigade.Mcp` only call Application handlers.
+
+## 2026-12-18 — Graphify hooks portable
+
+`.claude/settings.json` no longer hard-codes `/Users/samir/...`: the hook runs `graphify` from `PATH` and does nothing when it is missing.
