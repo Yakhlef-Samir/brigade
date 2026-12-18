@@ -13,7 +13,7 @@ test("menu_shows_blanquette_with_milk_badge", async ({ page }) => {
 test("menu_shows_dish_without_allergen", async ({ page }) => {
   await page.goto("/menu");
 
-  const lamb = page.getByRole("listitem").filter({ hasText: "Roast leg of lamb" });
+  const lamb = page.getByRole("listitem").filter({ hasText: "Gigot d'agneau rôti" });
   await expect(lamb.getByText("No allergen")).toBeVisible();
 });
 
@@ -22,7 +22,7 @@ test("search_narrows_the_menu_by_dish_name", async ({ page }) => {
 
   await page.getByLabel("Search a dish").fill("risotto");
 
-  await expect(page.getByRole("listitem").filter({ hasText: "Mushroom risotto" })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "Risotto aux champignons" })).toBeVisible();
   await expect(page.getByRole("listitem").filter({ hasText: "Blanquette de veau" })).toHaveCount(0);
 });
 
@@ -41,7 +41,7 @@ test("filter_no_allergen_keeps_only_dishes_without_allergen", async ({ page }) =
   await filter.click();
 
   await expect(filter).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("listitem").filter({ hasText: "Roast leg of lamb" })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "Gigot d'agneau rôti" })).toBeVisible();
   await expect(page.getByRole("listitem").filter({ hasText: "Blanquette de veau" })).toHaveCount(0);
 });
 
@@ -51,7 +51,7 @@ test("filter_high_food_cost_keeps_dishes_above_35_percent", async ({ page }) => 
   await page.getByRole("button", { name: "Food cost over 35 %" }).click();
 
   await expect(page.getByRole("listitem").filter({ hasText: "Blanquette de veau" })).toBeVisible();
-  await expect(page.getByRole("listitem").filter({ hasText: "Walnut tart" })).toHaveCount(0);
+  await expect(page.getByRole("listitem").filter({ hasText: "Tarte aux noix" })).toHaveCount(0);
 });
 
 test("hero_features_the_dish_with_most_allergens", async ({ page }) => {

@@ -13,7 +13,7 @@ Design: [docs/superpowers/specs/2026-12-18-brigade-design.md](docs/superpowers/s
 
 ```bash
 docker compose up -d                                   # MongoDB Atlas local on localhost:27017
-dotnet run --project tools/SeedGenerator -- import     # load the fictional dataset (data/seed/seed-v1.json)
+dotnet run --project tools/SeedGenerator -- import     # load the fictional dataset (data/seed/seed-v2.json)
 dotnet run --project src/Brigade.Api --launch-profile http   # API on http://localhost:5100
 cd web && npm install && npm run dev                   # web on http://localhost:3100
 ```

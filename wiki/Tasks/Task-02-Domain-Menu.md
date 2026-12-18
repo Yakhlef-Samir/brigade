@@ -14,7 +14,7 @@ Back to [[00-Overview]]. Decisions: [[Decisions]]. Previous: [[Task-01-Foundatio
 - Application: `IKitchenRepository`, `ListMenuQuery` and its handler (a query reads state, never changes it).
 - Infrastructure: `MongoKitchenRepository`, `SeedCatalog` (the fictional dataset), `MongoSeeder`.
 - Api: `GET /api/menu` calls the handler. Web: `web/lib/api.ts` is the typed client.
-- `tools/SeedGenerator` writes `data/seed/seed-v1.json`; `-- import` loads it into MongoDB.
+- `tools/SeedGenerator` writes `data/seed/seed-v2.json`; `-- import` loads it into MongoDB.
 
 ## Choices that differ from the plan
 

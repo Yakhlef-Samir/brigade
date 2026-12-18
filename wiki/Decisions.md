@@ -42,7 +42,7 @@ Mapping for the later tasks in the plan:
 - `IKitchenRepository` also has `ListRecipesAsync` and `ListIngredientsAsync` (the menu handler needs them) and every method takes a `CancellationToken`.
 - No dispatcher: endpoints get `IQueryHandler<,>` injected directly. A dispatcher would be single-use code today.
 - `MenuItemDto` lives in Application (`Brigade.Application.Menu`), not in the API.
-- Seed data: `SeedCatalog` (code) is the source; `data/seed/seed-v1.json` is its committed output. Bump `SeedCatalog.Version` when the data changes.
+- Seed data: `SeedCatalog` (code) is the source; `data/seed/seed-v2.json` is its committed output. Bump `SeedCatalog.Version` when the data changes.
 - Food cost sanity test accepts 10 to 45 percent: cheap dishes such as soup legitimately run low.
 - `/` redirects to `/menu` and the create-next-app template assets were removed.
 
@@ -57,3 +57,7 @@ Samir supplied a design prompt for a recipe site called Mijoté. Only its design
 
 Samir supplied a rendered Mijoté export as the target look. The Menu page now has: hero with one pill button, a black card featuring the dish with the most allergens, a search box and filter chips (All, No allergen, Food cost under 20 %, Food cost over 35 %), colour tiles with a decorative plate per dish (colours picked from a fixed palette by dish id, `web/lib/plate.ts`), a black band and a footer. Filtering is client-side in `MenuExplorer.tsx`; the page itself stays a server component.
 Not taken: the Mijoté recipe page, subscription form and servings counter (no matching Brigade feature), French copy. Two dishes can share a tile colour (palette of 8, hash by id); cosmetic.
+
+## 2026-12-18 — Recipe names in French (requested by Samir)
+
+Recipe names in the seed (dishes and sub-recipes) are French, like the supplier names: it is a French kitchen. Ingredient names and everything written in prose stay English. This is data, not documentation, so the English-only rule still holds. Seed data is now version 2 (`data/seed/seed-v2.json`).

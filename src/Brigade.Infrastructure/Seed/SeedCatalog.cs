@@ -3,10 +3,10 @@ using static Brigade.Domain.Allergen;
 
 namespace Brigade.Infrastructure.Seed;
 
-/// <summary>Builds the fictional dataset. Fully deterministic: same code, same data.</summary>
+/// <summary>Builds the fictional dataset. Recipe and supplier names are French (it is a French kitchen); ingredient names stay English. Fully deterministic: same code, same data.</summary>
 public static class SeedCatalog
 {
-    public const int Version = 1;
+    public const int Version = 2;
 
     private const string Meat = "dupre", Fish = "maree", Farm = "pres", Dry = "epicerie";
 
@@ -68,26 +68,26 @@ public static class SeedCatalog
     private static List<Recipe> Recipes() =>
     [
         // Sub-recipes
-        new("sauce-blanquette", "Blanquette sauce",
+        new("sauce-blanquette", "Sauce blanquette",
             [new("butter", 0.06m, null), new("flour", 0.06m, null), new("cream", 0.1m, null), new("egg-yolk", 0.03m, null), new("white-wine", 0.05m, null)]),
-        new("mustard-vinaigrette", "Mustard vinaigrette",
+        new("mustard-vinaigrette", "Vinaigrette à la moutarde",
             [new("mustard", 0.02m, null), new("olive-oil", 0.06m, null), new("lemon", 0.02m, null)]),
         // Dishes
         new("blanquette", "Blanquette de veau",
             [new("veal", 0.2m, null), new("carrot", 0.08m, null), new("onion", 0.05m, null), new("mushroom", 0.06m, null), new("rice", 0.08m, null), new("", 1m, "sauce-blanquette")]),
-        new("sea-bass-leeks", "Sea bass with braised leeks",
+        new("sea-bass-leeks", "Bar aux poireaux braisés",
             [new("sea-bass", 0.18m, null), new("leek", 0.15m, null), new("butter", 0.03m, null), new("lemon", 0.03m, null)]),
-        new("shrimp-remoulade", "Shrimp and celeriac remoulade",
+        new("shrimp-remoulade", "Crevettes et rémoulade de céleri",
             [new("shrimp", 0.1m, null), new("celeriac", 0.1m, null), new("", 1m, "mustard-vinaigrette")]),
-        new("roast-lamb", "Roast leg of lamb with potatoes",
+        new("roast-lamb", "Gigot d'agneau rôti aux pommes de terre",
             [new("lamb", 0.2m, null), new("potato", 0.2m, null), new("thyme", 0.002m, null), new("olive-oil", 0.02m, null)]),
-        new("mushroom-risotto", "Mushroom risotto",
+        new("mushroom-risotto", "Risotto aux champignons",
             [new("rice", 0.1m, null), new("mushroom", 0.1m, null), new("butter", 0.02m, null), new("parmesan", 0.03m, null), new("white-wine", 0.03m, null)]),
-        new("chocolate-mousse", "Chocolate mousse",
+        new("chocolate-mousse", "Mousse au chocolat",
             [new("chocolate", 0.08m, null), new("egg", 0.06m, null), new("sugar", 0.03m, null), new("cream", 0.05m, null)]),
-        new("walnut-tart", "Walnut tart",
+        new("walnut-tart", "Tarte aux noix",
             [new("flour", 0.06m, null), new("butter", 0.04m, null), new("walnut", 0.05m, null), new("sugar", 0.04m, null), new("egg", 0.03m, null)]),
-        new("vegetable-soup", "Garden vegetable soup",
+        new("vegetable-soup", "Soupe de légumes du jardin",
             [new("carrot", 0.1m, null), new("leek", 0.1m, null), new("potato", 0.15m, null), new("olive-oil", 0.01m, null)]),
     ];
 }

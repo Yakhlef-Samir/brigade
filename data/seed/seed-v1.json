@@ -181,7 +181,7 @@
   "Recipes": [
     {
       "Id": "sauce-blanquette",
-      "Name": "Blanquette sauce",
+      "Name": "Sauce blanquette",
       "Lines": [
         {
           "IngredientId": "butter",
@@ -212,7 +212,7 @@
     },
     {
       "Id": "mustard-vinaigrette",
-      "Name": "Mustard vinaigrette",
+      "Name": "Vinaigrette \u00E0 la moutarde",
       "Lines": [
         {
           "IngredientId": "mustard",
@@ -269,7 +269,7 @@
     },
     {
       "Id": "sea-bass-leeks",
-      "Name": "Sea bass with braised leeks",
+      "Name": "Bar aux poireaux brais\u00E9s",
       "Lines": [
         {
           "IngredientId": "sea-bass",
@@ -295,7 +295,7 @@
     },
     {
       "Id": "shrimp-remoulade",
-      "Name": "Shrimp and celeriac remoulade",
+      "Name": "Crevettes et r\u00E9moulade de c\u00E9leri",
       "Lines": [
         {
           "IngredientId": "shrimp",
@@ -316,7 +316,7 @@
     },
     {
       "Id": "roast-lamb",
-      "Name": "Roast leg of lamb with potatoes",
+      "Name": "Gigot d\u0027agneau r\u00F4ti aux pommes de terre",
       "Lines": [
         {
           "IngredientId": "lamb",
@@ -342,7 +342,7 @@
     },
     {
       "Id": "mushroom-risotto",
-      "Name": "Mushroom risotto",
+      "Name": "Risotto aux champignons",
       "Lines": [
         {
           "IngredientId": "rice",
@@ -373,7 +373,7 @@
     },
     {
       "Id": "chocolate-mousse",
-      "Name": "Chocolate mousse",
+      "Name": "Mousse au chocolat",
       "Lines": [
         {
           "IngredientId": "chocolate",
@@ -399,7 +399,7 @@
     },
     {
       "Id": "walnut-tart",
-      "Name": "Walnut tart",
+      "Name": "Tarte aux noix",
       "Lines": [
         {
           "IngredientId": "flour",
@@ -430,7 +430,7 @@
     },
     {
       "Id": "vegetable-soup",
-      "Name": "Garden vegetable soup",
+      "Name": "Soupe de l\u00E9gumes du jardin",
       "Lines": [
         {
           "IngredientId": "carrot",
