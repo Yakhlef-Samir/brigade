@@ -35,3 +35,13 @@ Mapping for the later tasks in the plan:
 ## 2026-12-18 — Graphify hooks portable
 
 `.claude/settings.json` no longer hard-codes `/Users/samir/...`: the hook runs `graphify` from `PATH` and does nothing when it is missing.
+
+## 2026-12-18 — Task 2 rulings
+
+- `AllergenService.ForRecipe` and `CostService.FoodCostPercent` take the ingredient dictionary as an extra argument: the plan signatures could not know an ingredient's allergens or cost. Cost: a sub-recipe line costs `Quantity x` the sub-recipe cost; a cycle counts as zero on the repeated path.
+- `IKitchenRepository` also has `ListRecipesAsync` and `ListIngredientsAsync` (the menu handler needs them) and every method takes a `CancellationToken`.
+- No dispatcher: endpoints get `IQueryHandler<,>` injected directly. A dispatcher would be single-use code today.
+- `MenuItemDto` lives in Application (`Brigade.Application.Menu`), not in the API.
+- Seed data: `SeedCatalog` (code) is the source; `data/seed/seed-v1.json` is its committed output. Bump `SeedCatalog.Version` when the data changes.
+- Food cost sanity test accepts 10 to 45 percent: cheap dishes such as soup legitimately run low.
+- `/` redirects to `/menu` and the create-next-app template assets were removed.

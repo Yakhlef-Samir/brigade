@@ -1,0 +1,662 @@
+{
+  "Version": 1,
+  "Ingredients": [
+    {
+      "Id": "veal",
+      "Name": "Veal shoulder",
+      "UnitCost": 18,
+      "Allergens": []
+    },
+    {
+      "Id": "lamb",
+      "Name": "Lamb leg",
+      "UnitCost": 24,
+      "Allergens": []
+    },
+    {
+      "Id": "sea-bass",
+      "Name": "Sea bass fillet",
+      "UnitCost": 22,
+      "Allergens": [
+        "Fish"
+      ]
+    },
+    {
+      "Id": "shrimp",
+      "Name": "Shrimp",
+      "UnitCost": 20,
+      "Allergens": [
+        "Crustaceans"
+      ]
+    },
+    {
+      "Id": "carrot",
+      "Name": "Carrot",
+      "UnitCost": 1.5,
+      "Allergens": []
+    },
+    {
+      "Id": "onion",
+      "Name": "Onion",
+      "UnitCost": 1.2,
+      "Allergens": []
+    },
+    {
+      "Id": "leek",
+      "Name": "Leek",
+      "UnitCost": 2.5,
+      "Allergens": []
+    },
+    {
+      "Id": "potato",
+      "Name": "Potato",
+      "UnitCost": 1.4,
+      "Allergens": []
+    },
+    {
+      "Id": "mushroom",
+      "Name": "Button mushroom",
+      "UnitCost": 6,
+      "Allergens": []
+    },
+    {
+      "Id": "celeriac",
+      "Name": "Celeriac",
+      "UnitCost": 3,
+      "Allergens": [
+        "Celery"
+      ]
+    },
+    {
+      "Id": "lemon",
+      "Name": "Lemon",
+      "UnitCost": 2.5,
+      "Allergens": []
+    },
+    {
+      "Id": "butter",
+      "Name": "Butter",
+      "UnitCost": 9,
+      "Allergens": [
+        "Milk"
+      ]
+    },
+    {
+      "Id": "parmesan",
+      "Name": "Parmesan",
+      "UnitCost": 18,
+      "Allergens": [
+        "Milk"
+      ]
+    },
+    {
+      "Id": "cream",
+      "Name": "Heavy cream",
+      "UnitCost": 6,
+      "Allergens": [
+        "Milk"
+      ]
+    },
+    {
+      "Id": "egg-yolk",
+      "Name": "Egg yolk",
+      "UnitCost": 4,
+      "Allergens": [
+        "Eggs"
+      ]
+    },
+    {
+      "Id": "egg",
+      "Name": "Whole egg",
+      "UnitCost": 3,
+      "Allergens": [
+        "Eggs"
+      ]
+    },
+    {
+      "Id": "flour",
+      "Name": "Wheat flour",
+      "UnitCost": 1,
+      "Allergens": [
+        "Gluten"
+      ]
+    },
+    {
+      "Id": "rice",
+      "Name": "Rice",
+      "UnitCost": 2,
+      "Allergens": []
+    },
+    {
+      "Id": "sugar",
+      "Name": "Sugar",
+      "UnitCost": 1.2,
+      "Allergens": []
+    },
+    {
+      "Id": "chocolate",
+      "Name": "Dark chocolate",
+      "UnitCost": 10,
+      "Allergens": [
+        "Soybeans"
+      ]
+    },
+    {
+      "Id": "walnut",
+      "Name": "Walnut",
+      "UnitCost": 14,
+      "Allergens": [
+        "Nuts"
+      ]
+    },
+    {
+      "Id": "mustard",
+      "Name": "Dijon mustard",
+      "UnitCost": 4,
+      "Allergens": [
+        "Mustard"
+      ]
+    },
+    {
+      "Id": "white-wine",
+      "Name": "White wine",
+      "UnitCost": 5,
+      "Allergens": [
+        "Sulphites"
+      ]
+    },
+    {
+      "Id": "olive-oil",
+      "Name": "Olive oil",
+      "UnitCost": 8,
+      "Allergens": []
+    },
+    {
+      "Id": "thyme",
+      "Name": "Fresh thyme",
+      "UnitCost": 20,
+      "Allergens": []
+    }
+  ],
+  "Recipes": [
+    {
+      "Id": "sauce-blanquette",
+      "Name": "Blanquette sauce",
+      "Lines": [
+        {
+          "IngredientId": "butter",
+          "Quantity": 0.06,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "flour",
+          "Quantity": 0.06,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "cream",
+          "Quantity": 0.1,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "egg-yolk",
+          "Quantity": 0.03,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "white-wine",
+          "Quantity": 0.05,
+          "SubRecipeId": null
+        }
+      ]
+    },
+    {
+      "Id": "mustard-vinaigrette",
+      "Name": "Mustard vinaigrette",
+      "Lines": [
+        {
+          "IngredientId": "mustard",
+          "Quantity": 0.02,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "olive-oil",
+          "Quantity": 0.06,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "lemon",
+          "Quantity": 0.02,
+          "SubRecipeId": null
+        }
+      ]
+    },
+    {
+      "Id": "blanquette",
+      "Name": "Blanquette de veau",
+      "Lines": [
+        {
+          "IngredientId": "veal",
+          "Quantity": 0.2,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "carrot",
+          "Quantity": 0.08,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "onion",
+          "Quantity": 0.05,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "mushroom",
+          "Quantity": 0.06,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "rice",
+          "Quantity": 0.08,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "",
+          "Quantity": 1,
+          "SubRecipeId": "sauce-blanquette"
+        }
+      ]
+    },
+    {
+      "Id": "sea-bass-leeks",
+      "Name": "Sea bass with braised leeks",
+      "Lines": [
+        {
+          "IngredientId": "sea-bass",
+          "Quantity": 0.18,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "leek",
+          "Quantity": 0.15,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "butter",
+          "Quantity": 0.03,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "lemon",
+          "Quantity": 0.03,
+          "SubRecipeId": null
+        }
+      ]
+    },
+    {
+      "Id": "shrimp-remoulade",
+      "Name": "Shrimp and celeriac remoulade",
+      "Lines": [
+        {
+          "IngredientId": "shrimp",
+          "Quantity": 0.1,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "celeriac",
+          "Quantity": 0.1,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "",
+          "Quantity": 1,
+          "SubRecipeId": "mustard-vinaigrette"
+        }
+      ]
+    },
+    {
+      "Id": "roast-lamb",
+      "Name": "Roast leg of lamb with potatoes",
+      "Lines": [
+        {
+          "IngredientId": "lamb",
+          "Quantity": 0.2,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "potato",
+          "Quantity": 0.2,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "thyme",
+          "Quantity": 0.002,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "olive-oil",
+          "Quantity": 0.02,
+          "SubRecipeId": null
+        }
+      ]
+    },
+    {
+      "Id": "mushroom-risotto",
+      "Name": "Mushroom risotto",
+      "Lines": [
+        {
+          "IngredientId": "rice",
+          "Quantity": 0.1,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "mushroom",
+          "Quantity": 0.1,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "butter",
+          "Quantity": 0.02,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "parmesan",
+          "Quantity": 0.03,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "white-wine",
+          "Quantity": 0.03,
+          "SubRecipeId": null
+        }
+      ]
+    },
+    {
+      "Id": "chocolate-mousse",
+      "Name": "Chocolate mousse",
+      "Lines": [
+        {
+          "IngredientId": "chocolate",
+          "Quantity": 0.08,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "egg",
+          "Quantity": 0.06,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "sugar",
+          "Quantity": 0.03,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "cream",
+          "Quantity": 0.05,
+          "SubRecipeId": null
+        }
+      ]
+    },
+    {
+      "Id": "walnut-tart",
+      "Name": "Walnut tart",
+      "Lines": [
+        {
+          "IngredientId": "flour",
+          "Quantity": 0.06,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "butter",
+          "Quantity": 0.04,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "walnut",
+          "Quantity": 0.05,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "sugar",
+          "Quantity": 0.04,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "egg",
+          "Quantity": 0.03,
+          "SubRecipeId": null
+        }
+      ]
+    },
+    {
+      "Id": "vegetable-soup",
+      "Name": "Garden vegetable soup",
+      "Lines": [
+        {
+          "IngredientId": "carrot",
+          "Quantity": 0.1,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "leek",
+          "Quantity": 0.1,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "potato",
+          "Quantity": 0.15,
+          "SubRecipeId": null
+        },
+        {
+          "IngredientId": "olive-oil",
+          "Quantity": 0.01,
+          "SubRecipeId": null
+        }
+      ]
+    }
+  ],
+  "Suppliers": [
+    {
+      "Id": "dupre",
+      "Name": "Maison Dupr\u00E9 (meat)"
+    },
+    {
+      "Id": "maree",
+      "Name": "Mar\u00E9e du Port (seafood)"
+    },
+    {
+      "Id": "pres",
+      "Name": "Ferme des Pr\u00E9s (dairy and vegetables)"
+    },
+    {
+      "Id": "epicerie",
+      "Name": "\u00C9picerie Centrale (dry goods)"
+    }
+  ],
+  "Menu": [
+    {
+      "RecipeId": "blanquette",
+      "SellingPrice": 16
+    },
+    {
+      "RecipeId": "sea-bass-leeks",
+      "SellingPrice": 19
+    },
+    {
+      "RecipeId": "shrimp-remoulade",
+      "SellingPrice": 12
+    },
+    {
+      "RecipeId": "roast-lamb",
+      "SellingPrice": 21
+    },
+    {
+      "RecipeId": "mushroom-risotto",
+      "SellingPrice": 11
+    },
+    {
+      "RecipeId": "chocolate-mousse",
+      "SellingPrice": 8
+    },
+    {
+      "RecipeId": "walnut-tart",
+      "SellingPrice": 8
+    },
+    {
+      "RecipeId": "vegetable-soup",
+      "SellingPrice": 5
+    }
+  ],
+  "Stock": [
+    {
+      "IngredientId": "veal",
+      "Quantity": 12,
+      "ReorderThreshold": 8,
+      "SupplierId": "dupre"
+    },
+    {
+      "IngredientId": "lamb",
+      "Quantity": 4,
+      "ReorderThreshold": 6,
+      "SupplierId": "dupre"
+    },
+    {
+      "IngredientId": "sea-bass",
+      "Quantity": 5,
+      "ReorderThreshold": 4,
+      "SupplierId": "maree"
+    },
+    {
+      "IngredientId": "shrimp",
+      "Quantity": 3,
+      "ReorderThreshold": 3,
+      "SupplierId": "maree"
+    },
+    {
+      "IngredientId": "carrot",
+      "Quantity": 15,
+      "ReorderThreshold": 5,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "onion",
+      "Quantity": 10,
+      "ReorderThreshold": 4,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "leek",
+      "Quantity": 8,
+      "ReorderThreshold": 4,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "potato",
+      "Quantity": 25,
+      "ReorderThreshold": 10,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "mushroom",
+      "Quantity": 2,
+      "ReorderThreshold": 3,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "celeriac",
+      "Quantity": 6,
+      "ReorderThreshold": 3,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "lemon",
+      "Quantity": 4,
+      "ReorderThreshold": 2,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "butter",
+      "Quantity": 6,
+      "ReorderThreshold": 4,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "parmesan",
+      "Quantity": 2,
+      "ReorderThreshold": 1,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "cream",
+      "Quantity": 5,
+      "ReorderThreshold": 3,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "egg-yolk",
+      "Quantity": 1.5,
+      "ReorderThreshold": 1,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "egg",
+      "Quantity": 4,
+      "ReorderThreshold": 2,
+      "SupplierId": "pres"
+    },
+    {
+      "IngredientId": "flour",
+      "Quantity": 20,
+      "ReorderThreshold": 8,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "rice",
+      "Quantity": 15,
+      "ReorderThreshold": 5,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "sugar",
+      "Quantity": 10,
+      "ReorderThreshold": 4,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "chocolate",
+      "Quantity": 3,
+      "ReorderThreshold": 2,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "walnut",
+      "Quantity": 2,
+      "ReorderThreshold": 1,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "mustard",
+      "Quantity": 2,
+      "ReorderThreshold": 1,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "white-wine",
+      "Quantity": 10,
+      "ReorderThreshold": 4,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "olive-oil",
+      "Quantity": 6,
+      "ReorderThreshold": 3,
+      "SupplierId": "epicerie"
+    },
+    {
+      "IngredientId": "thyme",
+      "Quantity": 0.3,
+      "ReorderThreshold": 0.2,
+      "SupplierId": "pres"
+    }
+  ]
+}

@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Brigade.Domain\Brigade.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Brigade.Application\Brigade.Application.csproj" />
+    <ProjectReference Include="..\..\src\Brigade.Infrastructure\Brigade.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -16,6 +16,14 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Start MongoDB and load the seed
+        working-directory: .
+        run: |
+          docker compose up -d --wait
+          dotnet run --project tools/SeedGenerator -- import
       - uses: actions/setup-node@v4
         with:
           node-version: 22

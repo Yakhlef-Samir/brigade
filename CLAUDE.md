@@ -85,7 +85,8 @@ Fictional AI assistant for a professional restaurant kitchen. Spec: `docs/superp
 
 - Start MongoDB (Atlas local): `docker compose up -d` (needs a running Docker daemon, e.g. `colima start`).
 - Back end: `dotnet build`, `dotnet test`. Requires the .NET 10 SDK (`global.json`).
-- Front end: `cd web && npm run build`, `npm test`. Use Node 22 LTS.
+- Seed data: `dotnet run --project tools/SeedGenerator -- import` (after `docker compose up -d`). Run the API: `dotnet run --project src/Brigade.Api --launch-profile http` (port 5100).
+- Front end: `cd web && npm run dev` (port 3100), `npm run build`, `npm test` (Playwright, needs the seed). Use Node 22 LTS.
 
 ## Rules
 
