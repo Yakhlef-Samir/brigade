@@ -22,7 +22,7 @@ cd web && npm install && npm run dev                   # web on http://localhost
 
 ## Chef AI (RAG)
 
-`/chef` answers hygiene and allergen questions from the fictional rulebook in `data/knowledge/*.md`: hybrid search (MongoDB vector search plus Atlas Search, merged by reciprocal rank fusion), a local model through Ollama, sources shown and clickable. A question the rulebook cannot answer is refused. Needs Ollama running with the two models above, and the knowledge indexed once. Models and endpoint are configurable (`Ollama:Endpoint`, `Ollama:ChatModel`, `Ollama:EmbeddingModel`); the code only depends on `IChatClient`.
+`/chef` answers hygiene and allergen questions from the fictional rulebook in `data/knowledge/*.md`: hybrid search (MongoDB vector search plus Atlas Search, merged by reciprocal rank fusion), a local model through Ollama, sources shown and clickable. A question the rulebook cannot answer is refused, and so is an answer that cites no source. Questions are limited to 500 characters; if Ollama or MongoDB is down the API answers 503 and the page says so. Needs Ollama running with the two models above, and the knowledge indexed once. Models and endpoint are configurable (`Ollama:Endpoint`, `Ollama:ChatModel`, `Ollama:EmbeddingModel`); the code only depends on `IChatClient`.
 
 ## MCP server
 
@@ -44,7 +44,7 @@ To plug it into Claude Code: `claude mcp add brigade -- dotnet run --no-build --
 
 The server uses `mongodb://localhost:27017/?directConnection=true`. A client starts it from any folder, so to use another database set the environment variable `ConnectionStrings__Mongo` in the client's server configuration.
 
-Tests: `dotnet test` (unit), `cd web && npm test` (Playwright; starts the API and the web app, needs MongoDB seeded).
+Tests: `dotnet test` (needs MongoDB running; no Ollama), `cd web && npm test` (Playwright; starts the API and the web app, needs MongoDB seeded).
 `dotnet run --project tools/SeedGenerator` regenerates the seed JSON from `SeedCatalog`.
 
 Connection string: `mongodb://localhost:27017/?directConnection=true`.

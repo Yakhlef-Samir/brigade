@@ -7,14 +7,14 @@ namespace Brigade.Infrastructure.Rag;
 
 public static class KnowledgeIndexer
 {
-    /// <summary>Replaces the knowledge collection with the chunks of every .md file in the folder, then waits for the search indexes.</summary>
-    public static async Task<int> IndexAsync(IMongoDatabase db, IEmbeddingGenerator<string, Embedding<float>> embeddings, string folder, CancellationToken ct = default)
+    /// <summary>Replaces the knowledge collection (questions asked while it runs find nothing and are refused) with the chunks of every .md file in the folder, then waits for the search indexes.</summary>
+    public static async Task<int> IndexAsync(IMongoDatabase db, IEmbeddingGenerator<string, Embedding<float>> embeddings, string folder, string documentPrefix = "", CancellationToken ct = default)
     {
         var chunks = Directory.GetFiles(folder, "*.md").Order()
             .SelectMany(f => Chunker.Split(Path.GetFileName(f), File.ReadAllText(f))).ToList();
         if (chunks.Count == 0) throw new InvalidOperationException($"No markdown knowledge found in {folder}");
 
-        var vectors = await embeddings.GenerateAsync(chunks.Select(c => c.Text).ToList(), cancellationToken: ct);
+        var vectors = await embeddings.GenerateAsync(chunks.Select(c => documentPrefix + c.Text).ToList(), cancellationToken: ct);
         var documents = chunks.Select((c, i) => new KnowledgeDocument(c.Id, c.Source, c.Text, vectors[i].Vector.ToArray())).ToList();
 
         await db.DropCollectionAsync(MongoKnowledgeStore.CollectionName, ct);

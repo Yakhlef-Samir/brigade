@@ -20,11 +20,15 @@ public static class AiSetup
         return services;
     }
 
-    public static IServiceCollection AddKnowledge(this IServiceCollection services)
+    /// <summary>nomic-embed-text was trained with these prefixes; without them its similarity scores are inflated.</summary>
+    public const string NomicQueryPrefix = "search_query: ";
+    public const string NomicDocumentPrefix = "search_document: ";
+
+    public static IServiceCollection AddKnowledge(this IServiceCollection services, RagOptions options)
     {
         services.AddSingleton<IKnowledgeStore, MongoKnowledgeStore>();
         services.AddSingleton<KnowledgeBase>();
-        services.AddSingleton(new RagOptions());
+        services.AddSingleton(options);
         services.AddTransient<IQueryHandler<AskQuestionQuery, RagAnswer>, AskQuestionHandler>();
         return services;
     }

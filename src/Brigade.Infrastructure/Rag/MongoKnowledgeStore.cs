@@ -31,26 +31,16 @@ public class MongoKnowledgeStore(IMongoDatabase db) : IKnowledgeStore
             { "text", new BsonDocument { { "query", query }, { "path", "Text" } } },
         }), "searchScore", ct, limit);
 
+    // A missing collection or search index gives an empty result (the caller refuses); any other failure,
+    // such as a vector of the wrong size after the embedding model changed, is an error and must not look like a refusal.
     private async Task<IReadOnlyList<ScoredChunk>> RunAsync(BsonDocument searchStage, string scoreMeta, CancellationToken ct, int? limit = null)
     {
-        // An absent collection or index (nothing indexed yet) means "nothing found": the caller refuses cleanly.
-        if (!await CollectionExistsAsync(ct)) return [];
         var stages = new List<BsonDocument> { searchStage };
         if (limit is { } n) stages.Add(new BsonDocument("$limit", n));
         stages.Add(new BsonDocument("$project", new BsonDocument { { "Source", 1 }, { "Text", 1 }, { "Score", new BsonDocument("$meta", scoreMeta) } }));
 
-        try
-        {
-            var docs = await Collection.Aggregate<BsonDocument>(stages).ToListAsync(ct);
-            return [.. docs.Select(d => new ScoredChunk(
-                new KnowledgeChunk(d["_id"].AsString, d["Source"].AsString, d["Text"].AsString), d["Score"].ToDouble()))];
-        }
-        catch (MongoCommandException e) when (e.Message.Contains("index", StringComparison.OrdinalIgnoreCase))
-        {
-            return []; // search index not created yet
-        }
+        var docs = await Collection.Aggregate<BsonDocument>(stages).ToListAsync(ct);
+        return [.. docs.Select(d => new ScoredChunk(
+            new KnowledgeChunk(d["_id"].AsString, d["Source"].AsString, d["Text"].AsString), d["Score"].ToDouble()))];
     }
-
-    private async Task<bool> CollectionExistsAsync(CancellationToken ct) =>
-        await (await db.ListCollectionNamesAsync(new ListCollectionNamesOptions { Filter = new BsonDocument("name", CollectionName) }, ct)).AnyAsync(ct);
 }

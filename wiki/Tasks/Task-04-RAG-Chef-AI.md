@@ -14,3 +14,8 @@ Back to [[00-Overview]]. Decisions: [[Decisions]]. Previous: [[Task-03-MCP-Serve
 - Application: `Chunker`, `KnowledgeBase` (embed, vector plus text search, rank fusion), `AskQuestionHandler` (threshold, prompt, citations).
 - Infrastructure: `MongoKnowledgeStore` (`$vectorSearch` and `$search`), `KnowledgeIndexer`, `AiSetup` (Ollama).
 - Setup once: `ollama pull` two models, then `dotnet run --project tools/SeedGenerator -- index-knowledge`.
+
+## Review
+
+No critical finding. Fixed after review: a clean 503 when Ollama or MongoDB fails, a 500-character question limit, the nomic prefixes, a real calibration of the relevance threshold (0.83, see [[Decisions]]), no swallowed MongoDB errors, refusal of answers with no citation, endpoint tests, a `nosniff` header, parallel searches, a browser timeout.
+Known limits (measured, not hidden): the threshold margin is thin (0.013) and the 3B model sometimes refuses a question the rulebook answers. Task 5 (evaluations) is where both get measured properly.

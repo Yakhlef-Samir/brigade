@@ -16,16 +16,18 @@ public interface IKnowledgeStore
 public record KnowledgeSearchResult(IReadOnlyList<KnowledgeChunk> Chunks, double BestVectorScore);
 
 /// <summary>Hybrid search: semantic and keyword results merged by reciprocal rank fusion.</summary>
-public class KnowledgeBase(IKnowledgeStore store, IEmbeddingGenerator<string, Embedding<float>> embeddings)
+public class KnowledgeBase(IKnowledgeStore store, IEmbeddingGenerator<string, Embedding<float>> embeddings, RagOptions options)
 {
     private const int RrfK = 60;
 
     public async Task<KnowledgeSearchResult> SearchAsync(string question, int limit, CancellationToken ct)
     {
-        var embedding = (await embeddings.GenerateAsync([question], cancellationToken: ct))[0].Vector;
+        var embedding = (await embeddings.GenerateAsync([options.QueryPrefix + question], cancellationToken: ct))[0].Vector;
         var candidates = limit * 3;
-        var vector = await store.VectorSearchAsync(embedding, candidates, ct);
-        var text = await store.TextSearchAsync(question, candidates, ct);
+        var vectorSearch = store.VectorSearchAsync(embedding, candidates, ct);
+        var textSearch = store.TextSearchAsync(question, candidates, ct);
+        await Task.WhenAll(vectorSearch, textSearch);
+        var (vector, text) = (vectorSearch.Result, textSearch.Result);
 
         var fused = new Dictionary<string, (KnowledgeChunk Chunk, double Score)>();
         foreach (var ranking in new[] { vector, text })

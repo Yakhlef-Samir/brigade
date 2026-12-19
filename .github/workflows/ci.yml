@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
+      - name: Start MongoDB (the knowledge store tests use it)
+        run: docker compose up -d --wait
       - run: dotnet test Brigade.sln
   web:
     runs-on: ubuntu-latest

@@ -31,6 +31,7 @@ export async function askChef(question: string): Promise<ChefAnswer> {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ question }),
+    signal: AbortSignal.timeout(90_000), // a hung model must not leave "Thinking…" for ever
   });
   if (!response.ok) throw new Error(`POST /api/chat failed with ${response.status}`);
   return response.json() as Promise<ChefAnswer>;

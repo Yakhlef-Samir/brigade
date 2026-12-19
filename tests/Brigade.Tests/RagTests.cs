@@ -8,8 +8,11 @@ public class RagTests
     private static readonly KnowledgeChunk Blast = new("blast.md#0", "blast.md", "Blast chilling: load the chiller no more than half full.");
     private static readonly KnowledgeChunk General = new("general.md#0", "general.md", "General kitchen hygiene overview.");
 
-    private static AskQuestionHandler HandlerFor(FakeKnowledgeStore store, FakeChatClient chat) =>
-        new(new KnowledgeBase(store, new FakeEmbeddingGenerator()), chat, new RagOptions());
+    private static AskQuestionHandler HandlerFor(FakeKnowledgeStore store, FakeChatClient chat, FakeEmbeddingGenerator? embeddings = null)
+    {
+        var options = new RagOptions();
+        return new(new KnowledgeBase(store, embeddings ?? new FakeEmbeddingGenerator(), options), chat, options);
+    }
 
     private static Task<RagAnswer> Ask(AskQuestionHandler handler, string question) =>
         handler.HandleAsync(new AskQuestionQuery(question), CancellationToken.None);
@@ -115,14 +118,70 @@ public class RagTests
     }
 
     [Fact]
-    public async Task Ask_without_any_citation_in_the_answer_cites_the_best_source()
+    public async Task Ask_without_any_citation_marker_is_refused_because_the_answer_is_not_grounded()
     {
         var store = new FakeKnowledgeStore { Vector = { new(Cooling, 0.9), new(Blast, 0.85) } };
 
         var answer = await Ask(HandlerFor(store, new FakeChatClient("Cool it fast.")), "How to cool?");
 
-        Assert.False(answer.Refused);
-        Assert.Equal("cooling.md", Assert.Single(answer.Citations).Source);
+        Assert.True(answer.Refused);
+        Assert.Empty(answer.Citations);
+    }
+
+    [Fact]
+    public async Task Ask_with_a_marker_that_matches_no_source_is_refused()
+    {
+        var store = new FakeKnowledgeStore { Vector = { new(Cooling, 0.9) } };
+
+        var answer = await Ask(HandlerFor(store, new FakeChatClient("Cool it fast [7].")), "How to cool?");
+
+        Assert.True(answer.Refused);
+    }
+
+    [Fact]
+    public async Task Ask_with_over_long_question_is_refused_without_searching_or_calling_the_model()
+    {
+        var chat = new FakeChatClient("unused");
+        var embeddings = new FakeEmbeddingGenerator();
+
+        var answer = await Ask(HandlerFor(new FakeKnowledgeStore { Vector = { new(Cooling, 0.9) } }, chat, embeddings), new string('a', 501));
+
+        Assert.True(answer.Refused);
+        Assert.Contains("500", answer.Text);
+        Assert.Equal(0, chat.Calls);
+        Assert.Empty(embeddings.Inputs);
+    }
+
+    [Fact]
+    public async Task Ask_reports_the_assistant_unavailable_when_the_model_fails()
+    {
+        var store = new FakeKnowledgeStore { Vector = { new(Cooling, 0.9) } };
+        var chat = new FakeChatClient("unused", new HttpRequestException("ollama down"));
+
+        var error = await Assert.ThrowsAsync<AssistantUnavailableException>(() => Ask(HandlerFor(store, chat), "How to cool?"));
+
+        Assert.IsType<HttpRequestException>(error.InnerException);
+    }
+
+    [Fact]
+    public async Task Ask_reports_the_assistant_unavailable_when_embedding_fails() =>
+        await Assert.ThrowsAsync<AssistantUnavailableException>(() =>
+            Ask(HandlerFor(new FakeKnowledgeStore(), new FakeChatClient("x"), new FakeEmbeddingGenerator(new HttpRequestException("down"))), "How to cool?"));
+
+    [Fact]
+    public async Task Ask_reports_the_assistant_unavailable_when_the_store_fails() =>
+        await Assert.ThrowsAsync<AssistantUnavailableException>(() =>
+            Ask(HandlerFor(new FakeKnowledgeStore { Fail = new TimeoutException("mongo") }, new FakeChatClient("x")), "How to cool?"));
+
+    [Fact]
+    public async Task Search_embeds_the_question_with_the_query_prefix_of_the_embedding_model()
+    {
+        var embeddings = new FakeEmbeddingGenerator();
+
+        await new KnowledgeBase(new FakeKnowledgeStore(), embeddings, new RagOptions(QueryPrefix: "search_query: "))
+            .SearchAsync("blast chilling", 3, CancellationToken.None);
+
+        Assert.Equal(["search_query: blast chilling"], embeddings.Inputs);
     }
 
     [Fact]
@@ -135,7 +194,7 @@ public class RagTests
             Text = { new(Blast, 7) },
         };
 
-        var result = await new KnowledgeBase(store, new FakeEmbeddingGenerator()).SearchAsync("blast chilling", 3, CancellationToken.None);
+        var result = await new KnowledgeBase(store, new FakeEmbeddingGenerator(), new RagOptions()).SearchAsync("blast chilling", 3, CancellationToken.None);
 
         Assert.Equal("blast.md", result.Chunks[0].Source);
         Assert.Equal(0.90, result.BestVectorScore);

@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Brigade.Api.Endpoints;
 using Brigade.Application;
 using Brigade.Application.Menu;
+using Brigade.Application.Rag;
 using Brigade.Infrastructure.Mongo;
 using Brigade.Infrastructure.Rag;
 
@@ -12,7 +13,7 @@ builder.Services.AddOllamaModels(
     builder.Configuration["Ollama:Endpoint"] ?? AiSetup.DefaultEndpoint,
     builder.Configuration["Ollama:ChatModel"] ?? AiSetup.DefaultChatModel,
     builder.Configuration["Ollama:EmbeddingModel"] ?? AiSetup.DefaultEmbeddingModel);
-builder.Services.AddKnowledge();
+builder.Services.AddKnowledge(new RagOptions(QueryPrefix: AiSetup.NomicQueryPrefix));
 builder.Services.AddScoped<IQueryHandler<ListMenuQuery, IReadOnlyList<MenuItemDto>>, ListMenuHandler>();
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p

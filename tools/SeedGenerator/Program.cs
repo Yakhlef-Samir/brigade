@@ -27,7 +27,7 @@ else if (args.Contains("index-knowledge"))
     var connection = Environment.GetEnvironmentVariable("BRIGADE_MONGO") ?? MongoSetup.DefaultConnectionString;
     var endpoint = Environment.GetEnvironmentVariable("BRIGADE_OLLAMA") ?? AiSetup.DefaultEndpoint;
     var db = new MongoClient(connection).GetDatabase(MongoSetup.DatabaseName);
-    var count = await KnowledgeIndexer.IndexAsync(db, new OllamaApiClient(new Uri(endpoint), AiSetup.DefaultEmbeddingModel), Path.Combine(root, "data", "knowledge"));
+    var count = await KnowledgeIndexer.IndexAsync(db, new OllamaApiClient(new Uri(endpoint), AiSetup.DefaultEmbeddingModel), Path.Combine(root, "data", "knowledge"), AiSetup.NomicDocumentPrefix);
     Console.WriteLine($"Indexed {count} knowledge chunks.");
 }
 else
